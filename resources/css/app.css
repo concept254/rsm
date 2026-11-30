@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+@source '../views';
+@source '../js';
+
+/* Charcoal from the logo, with warm gold, clay and stone */
+@theme {
+    --color-canvas: #f3f1ed;
+    --color-ink: #29292a;
+    --color-brand: #404041;
+    --color-deep: #222223;
+    --color-soft: #e5e2dc;
+    --color-sun: #f2c85f;
+    --color-clay: #a14f33;
+    --color-quiet: #5f5e5b;
+    --font-display: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+    /* Blocks are square-cornered; only pills and circles are round. */
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+}
+
+@layer base {
+    body { @apply bg-white text-ink font-sans antialiased; }
+    h1, h2, h3 { @apply font-display font-normal; line-height: 1.25; text-wrap: balance; }
+    button, [type='button'], [type='submit'] { cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+    :focus-visible { outline: 3px solid var(--color-clay); outline-offset: 2px; }
+    .bg-brand :focus-visible, .bg-deep :focus-visible, .on-dark :focus-visible { outline-color: var(--color-sun); }
+    .bg-brand .card :focus-visible, .bg-deep .bg-white :focus-visible { outline-color: var(--color-clay); }
+    html:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+    .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+    .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-deep px-7 py-2 text-center text-xs font-bold tracking-[0.16em] text-white uppercase transition-colors hover:bg-clay disabled:opacity-60; }
+    .btn-sun { @apply bg-sun text-deep hover:bg-[#f8da8c] hover:text-deep; }
+    .btn-line { @apply border-current bg-transparent text-ink hover:border-deep hover:bg-deep hover:text-white; }
+    .btn-clay { @apply border-clay bg-transparent text-clay hover:bg-clay hover:text-white; }
+    .btn-sm { @apply min-h-10 px-4 py-1 text-[0.6875rem] tracking-[0.12em]; }
+    .btn-danger { @apply bg-[#9b3d33] hover:bg-[#7c2f27]; }
+    .card { @apply bg-white p-4 sm:p-6; }
+    .input { @apply min-h-11 w-full border border-[#bbb7af] bg-white px-3.5 py-2 text-ink; }
+    .input-line { @apply min-h-12 w-full border-0 border-b border-white/40 bg-transparent text-white placeholder:text-white/70 focus:border-sun; }
+    .label { @apply mb-1 block text-sm font-bold; }
+    .error { @apply mt-1 text-sm font-bold text-[#9b3d33]; }
+    .eyebrow { @apply text-xs font-bold tracking-[0.28em] text-quiet uppercase; }
+    /* Text link with a thick gold underline. */
+    .mark { @apply text-sm font-bold underline decoration-sun decoration-4 underline-offset-4 hover:decoration-clay; text-decoration-skip-ink: none; }
+    /* Square tool tile used by the side rail and the phone tool bar. */
+    .tile { @apply relative flex h-16 w-full flex-col items-center justify-center gap-1.5 text-[0.625rem] font-bold tracking-[0.16em] uppercase transition-colors lg:h-[5.5rem] lg:gap-2.5; }
+    /* Content cards: three to a row on wide screens, like a magazine. */
+    .grid-cards { @apply grid grid-cols-1 gap-x-4 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-3; }
+    /* Products stay two to a row on phones. */
+    .grid-products { @apply grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 lg:grid-cols-4; }
+    /* Middle column drops a little, giving the staggered guide layout. */
+    .stagger { @apply grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:pb-8; }
+    .stagger > :nth-child(3n + 2) { @apply lg:translate-y-8; }
+    /* Date block that overlaps the foot of a picture. */
+    .date-block { @apply inline-flex items-center gap-2 bg-clay px-3.5 py-2.5 text-white; }
+    .tag { @apply absolute top-0 left-0 bg-sun px-3 py-1.5 text-[0.625rem] font-bold tracking-[0.2em] text-deep uppercase; }
+    /* Filter boxes that sit on dark photo headers. */
+    .chip { @apply inline-flex min-h-12 items-center justify-between gap-4 bg-black/45 px-4 text-[0.6875rem] font-bold tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-colors hover:bg-black/70; }
+    .chip-radio { @apply grid size-4 shrink-0 place-items-center rounded-full border border-white/60; }
+    .chip[aria-pressed='true'] .chip-radio, .chip[aria-current='true'] .chip-radio { @apply border-sun bg-sun text-deep; }
+    /* Dashboard tables and form groups. */
+    .dash thead th { @apply text-[0.6875rem] font-bold tracking-[0.16em] text-quiet uppercase; }
+    .dash tbody tr { @apply transition-colors; }
+    @media (min-width: 48rem) { .dash tbody tr:hover { background: var(--color-canvas); } }
+    .scroll-x { scrollbar-width: none; @apply overflow-x-auto; }
+    .drawer[open] { animation: drawer 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+@keyframes drawer {
+    from { transform: translateX(-3rem); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
